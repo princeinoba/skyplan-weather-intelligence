@@ -1,0 +1,8 @@
+Managed Chromium direct URL navigation was blocked before application code ran.
+
+Observed error:
+  Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR
+
+The browser policy was not bypassed. Verification used Chromium's document-content harness with the exact generated HTML, production CSS, production browser modules, mocked same-origin API responses derived from the application's deterministic fixtures, and the application's real local-state contracts.
+
+Consequently, this local report does not claim real HTTPS navigation, runtime response-header CSP console behavior, service-worker registration/update, true offline navigation, install prompt behavior, navigated-page axe results, or Lighthouse scores. Those remain Vercel Preview gates.

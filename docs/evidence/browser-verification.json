@@ -1,0 +1,118 @@
+{
+  "harness": "Chromium document-content harness using exact generated HTML, production CSS, and production browser modules",
+  "directNavigation": "blocked by administrator URL policy",
+  "pages": {
+    "home-1440x900": {
+      "mainCount": 1,
+      "h1Count": 1,
+      "duplicateIds": [],
+      "unnamedButtons": 0,
+      "imagesMissingAlt": 0,
+      "imagesMissingDimensions": 0,
+      "overflow": 0,
+      "title": "SkyPlan Weather Intelligence | Forecast clearly. Plan confidently."
+    },
+    "home-390x844": {
+      "mainCount": 1,
+      "h1Count": 1,
+      "duplicateIds": [],
+      "unnamedButtons": 0,
+      "imagesMissingAlt": 0,
+      "imagesMissingDimensions": 0,
+      "overflow": 0,
+      "title": "SkyPlan Weather Intelligence | Forecast clearly. Plan confidently."
+    },
+    "planner-1440x900": {
+      "mainCount": 1,
+      "h1Count": 1,
+      "duplicateIds": [],
+      "unnamedButtons": 0,
+      "imagesMissingAlt": 0,
+      "imagesMissingDimensions": 0,
+      "overflow": 0,
+      "title": "Weather Planning Assistant | SkyPlan Weather Intelligence"
+    },
+    "saved-1440x900": {
+      "mainCount": 1,
+      "h1Count": 1,
+      "duplicateIds": [],
+      "unnamedButtons": 0,
+      "imagesMissingAlt": 0,
+      "imagesMissingDimensions": 0,
+      "overflow": 0,
+      "title": "Saved Locations | SkyPlan Weather Intelligence"
+    },
+    "sources-1440x900": {
+      "mainCount": 1,
+      "h1Count": 1,
+      "duplicateIds": [],
+      "unnamedButtons": 0,
+      "imagesMissingAlt": 0,
+      "imagesMissingDimensions": 0,
+      "overflow": 0,
+      "title": "Weather Data Sources | SkyPlan Weather Intelligence"
+    },
+    "about-1440x900": {
+      "mainCount": 1,
+      "h1Count": 1,
+      "duplicateIds": [],
+      "unnamedButtons": 0,
+      "imagesMissingAlt": 0,
+      "imagesMissingDimensions": 0,
+      "overflow": 0,
+      "title": "Product and Architecture | SkyPlan Weather Intelligence"
+    },
+    "privacy-768x1024": {
+      "mainCount": 1,
+      "h1Count": 1,
+      "duplicateIds": [],
+      "unnamedButtons": 0,
+      "imagesMissingAlt": 0,
+      "imagesMissingDimensions": 0,
+      "overflow": 0,
+      "title": "Privacy | SkyPlan Weather Intelligence"
+    },
+    "404-390x844": {
+      "mainCount": 1,
+      "h1Count": 1,
+      "duplicateIds": [],
+      "unnamedButtons": 0,
+      "imagesMissingAlt": 0,
+      "imagesMissingDimensions": 0,
+      "overflow": 0,
+      "title": "Page Not Found | SkyPlan Weather Intelligence"
+    }
+  },
+  "interactions": {
+    "homeDesktop": {
+      "assistantOpen": true,
+      "assistantAnswer": true,
+      "savedCount": 1,
+      "unitBefore": "24\u00b0C",
+      "unitAfter": "75.2\u00b0F",
+      "theme": "light"
+    },
+    "mobileMenu": {
+      "opened": true,
+      "escapeClosed": true
+    },
+    "plannerAssistant": {
+      "answerRendered": true,
+      "toolResultRendered": true,
+      "mode": "Deterministic explanation"
+    },
+    "savedComparison": {
+      "savedCards": 3,
+      "comparisonCards": 2
+    },
+    "locationDiscovery": {
+      "autocompleteResults": 1,
+      "selectedTitle": "Toronto, Ontario, Canada",
+      "geolocationTitle": "Ottawa, Ontario, Canada"
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "unexpectedRequests": [],
+  "pass": true
+}

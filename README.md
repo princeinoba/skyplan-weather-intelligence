@@ -1,58 +1,131 @@
-# 06 Server-Side APIs: Weather Dashboard
+# SkyPlan Weather Intelligence
 
-Developers are often tasked with retrieving data from another application's API and using it in the context of their own. Third-party APIs allow developers to access their data and functionality by making requests with specific parameters to a URL. Your challenge is to build a weather dashboard that will run in the browser and feature dynamically updated HTML and CSS.
+**Forecast clearly. Plan confidently.**
 
-Use the [OpenWeather API](https://openweathermap.org/api) to retrieve weather data for cities. The documentation includes a section called "How to start" that will provide basic setup and usage instructions. Use `localStorage` to store any persistent data.
+SkyPlan is a modern, local-first weather dashboard with a narrow, tool-grounded planning assistant. It is a clean-room evolution of the uploaded `bootcamp-homework6` weather assignment and uses the uploaded Vercel AI SDK repository as an architectural reference—not as code to be copied into the application.
 
-## Description
+## Product experience
 
-When a valid city name is entered, the name is saved as part of a search history list and can be clicked on again to access the same data. The last search is saved to local storage so that it can be displayed when the page is reloaded. This dashboard is meant for travelers who want to plan ahead for the upcoming weather in different cities.
-https://princeinoba.github.io/bootcamp-homework6/
+- Current conditions and feels-like temperature.
+- Thirty-six normalized hourly forecast points.
+- Ten-day daily forecast.
+- Precipitation probability and accumulation.
+- Air quality, particulate matter, ozone and UV guidance.
+- Sunrise, sunset, wind, gusts, visibility and pressure.
+- Metric and imperial units.
+- City/province/country autocomplete.
+- Explicit browser geolocation.
+- Up to eight browser-local saved locations.
+- Two- or three-location comparison.
+- Light, dark and system themes.
+- Installable PWA and offline application shell.
+- Tool-grounded planning questions with deterministic fallback.
 
-## User Story
+Examples:
 
+- “Will I need an umbrella in Ottawa tomorrow morning?”
+- “Compare Ottawa and Toronto for an outdoor trip.”
+- “Find a comparatively lower-risk driving window.”
+- “What should children wear tomorrow morning?”
+- “Summarize the next five days.”
+
+## Important boundary
+
+SkyPlan explains structured forecast data. It does not issue official warnings or guarantee safe travel, health outcomes, school decisions, childcare decisions or exact street-level conditions. Use official alerts and current local observations for safety-critical choices.
+
+## Architecture
+
+```text
+Vercel CDN
+├── eight generated documents and local assets
+├── browser-local preferences, saved locations and cached snapshot
+├── manifest and service worker
+└── Node.js Vercel Functions
+    ├── GET  /api/health
+    ├── GET  /api/locations
+    ├── GET  /api/weather
+    └── POST /api/assistant
+        ├── weather-tool retrieval
+        ├── deterministic planning
+        ├── NDJSON status events
+        └── optional guarded AI Gateway rewrite
 ```
-AS A traveler
-I WANT to see the weather outlook for multiple cities
-SO THAT I can plan a trip accordingly
+
+The mandatory application needs no provider secret. Open-Meteo supplies forecast, geocoding and air-quality data through same-origin Functions. Optional AI wording is disabled by default and can never replace the weather-tool result.
+
+## Why this release is not a literal Next.js chatbot fork
+
+The source application contains five files and one browser script. The uploaded AI source is a 7,231-file SDK monorepo. A literal merge or a full generic chatbot fork would add a disproportionate framework, provider and product surface.
+
+The verified release therefore keeps the dashboard primary and independently implements the useful ideas: tool-grounded answers, staged status, structured output validation, server-only credentials, provider fallback and browser verification. `docs/nextjs-migration-blueprint.md` describes a future App Router structure for a larger authenticated or cloud-synchronized product.
+
+## Commands
+
+```bash
+npm ci --ignore-scripts
+npm audit --omit=dev
+npm run dev
+npm run dev:live
+npm run lint
+npm test
+npm run build
+npm run smoke
+npm run verify
+npm run check
 ```
 
-## Acceptance Criteria
+`npm run dev` uses deterministic fixtures. `npm run dev:live` calls live Open-Meteo endpoints.
 
-```
-GIVEN a weather dashboard with form inputs
-WHEN I search for a city
-THEN I am presented with current and future conditions for that city and that city is added to the search history
+## Environment
 
-WHEN I view current weather conditions for that city
-THEN I am presented with the city name, the date, an icon representation of weather conditions, the temperature, the humidity, the wind speed, and the UV index
-
-WHEN I view the UV index
-THEN I am presented with a color that indicates whether the conditions are favorable, moderate, or severe
-
-WHEN I view future weather conditions for that city
-THEN I am presented with a 5-day forecast that displays the date, an icon representation of weather conditions, the temperature, and the humidity
-
-WHEN I click on a city in the search history
-THEN I am again presented with current and future conditions for that city
-
-WHEN I open the weather dashboard
-THEN I am presented with the last searched city forecast
+```text
+SKYPLAN_PUBLIC_INDEXING=false
+SKYPLAN_LIVE_AI=0
+SKYPLAN_LIVE_AI_PRODUCTION=0
+SKYPLAN_AI_MODEL=
+AI_GATEWAY_API_KEY=
+SITE_URL=
 ```
 
-The following image demonstrates the application functionality:
+Never use a `NEXT_PUBLIC_`, `VITE_` or other browser-prefixed name for an AI credential.
 
-![weather dashboard demo](asset.png)
+## Routes
 
-## Review
+```text
+/
+/planner/
+/saved/
+/data-sources/
+/about/
+/privacy/
+/offline/
+/404/
+```
 
-You are required to submit the following for review:
+## API contracts
 
-- The URL of the deployed application.
+```text
+GET  /api/health
+GET  /api/locations?q=Ottawa
+GET  /api/weather?...coordinates...
+POST /api/assistant
+```
 
-- The URL of the GitHub repository. Give the repository a unique name and include a README describing the project.
+The assistant supports ordinary JSON and staged `application/x-ndjson` responses.
 
----
+## Documentation
 
-© 2020 Trilogy Education Services, a 2U, Inc. brand. homework assignment. [Carleton University Coding Bootcamp](https://bootcamp.carleton.ca/). All Rights Reserved.
+- `docs/audit-report.md`
+- `docs/architecture.md`
+- `docs/implementation-preflight.md`
+- `docs/source-inventory.md`
+- `docs/owner-decisions.md`
+- `docs/nextjs-migration-blueprint.md`
+- `docs/verification-report.md`
+- `DEPLOYMENT.md`
+- `SECURITY.md`
+- `NOTICE.md`
 
+## Licence and provenance
+
+The original bootcamp README reserves rights to Trilogy Education Services / 2U material and the uploaded archive does not provide a software licence for the implementation. The clean-room release does not copy the original implementation, and no clean-room licence has been assigned. Resolve licensing before third-party redistribution.
