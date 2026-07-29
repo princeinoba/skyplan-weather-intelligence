@@ -14,7 +14,7 @@ source/config policy files: 50
 automated tests: 57 passed, 0 failed
 canonical documents: 8
 physical HTML files: 9
-build-verifier assertions: 517 passed
+build-verifier assertions: 518 passed
 HTTP smoke assertions: 110 passed
 generated files: 43
 complete generated output: 249,399 bytes
