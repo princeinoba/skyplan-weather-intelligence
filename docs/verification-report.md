@@ -295,7 +295,10 @@ The assistant evidence, saved-location comparison, and dashboard updates were re
 8. **Windows path handling in release scripts**
    URL `.pathname` handling could produce incorrect roots on Windows. Scripts now use `fileURLToPath`.
 
-9. **Generated browser-module bloat**
+9. **Vercel custom-runtime rejection**
+   The first Git-connected build rejected `nodejs24.x` in `functions.runtime`, which current Vercel treats as a versioned custom-runtime field. The configuration now uses the supported default Node.js Function runtime selected by `engines.node: 24.x` and the Vercel project Node 24 setting.
+
+10. **Generated browser-module bloat**
    The build initially copied server-only domain modules into `dist`. It now copies only the browser-required modules, reducing browser JavaScript from 89,281 bytes to 48,773 bytes.
 
 ---
