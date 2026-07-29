@@ -48,6 +48,21 @@ The release package is not a Git checkout. Codex should install it into the legi
 - No existing Vercel project was modified.
 - No public deployment was created during this audit.
 
+## Execution Vercel state
+
+- Team: `princeinobas-projects` (`team_6XysuVUoUycidhB9t3F3wBcy`).
+- Project: `skyplan-weather-intelligence` (`prj_5bUmfewXkBD45ndqU2NUClvdvr1V`).
+- Exactly one project with that name exists in the approved team.
+- Git connection: `princeinoba/skyplan-weather-intelligence`.
+- Production Branch: repository default `master`.
+- Framework: Other (`null`).
+- Node.js: `24.x`.
+- Install: `npm ci --ignore-scripts`.
+- Build: `npm run build`.
+- Output: `dist`.
+- Functions: `api/**/*.js` in `iad1`, configured by `vercel.json`.
+- Base environment uses safe source defaults; fixture mode and Production live AI are not configured.
+
 ## Source comparison
 
 ### Original weather project
