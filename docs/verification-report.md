@@ -46,6 +46,8 @@ DETERMINISTIC, AND VERCEL PREVIEW VERIFIED
 
 The authorized GitHub branch, draft pull request, and Git-linked Vercel project now exist. The exact release commit has a READY protected Preview. HTTPS route and Function contracts, security headers, noindex behavior, responsive navigation, live Open-Meteo, deterministic JSON/NDJSON assistant behavior, service-worker registration, browser-local saving, and populated-state axe checks passed. Optional live AI remains intentionally disabled; Production remains gated on merge.
 
+Authenticated Lighthouse 13.4.1 on the protected release build measured 100 Performance, 100 Accessibility, 96 Best Practices, and 69 SEO. The SEO score is intentionally reduced by the required noindex policy. Direct browser acceptance reported zero application console errors, page errors, or CSP violations; the authenticated Lighthouse harness recorded one protection-bypass redirect artifact outside the application. Both temporary bypass entries created during verification were revoked, SSO remained enabled, and the project's pre-existing environment-managed automation bypass was preserved.
+
 ---
 
 ## Verification environment
@@ -311,7 +313,6 @@ The assistant evidence, saved-location comparison, and dashboard updates were re
 The protected Vercel Preview has now covered the previously deferred HTTPS route, runtime-header, live Open-Meteo, service-worker registration, responsive interaction, populated-state accessibility, and Vercel Function checks. Remaining release gates are:
 
 - GitHub Actions success on the exact final commit;
-- Lighthouse scoring against an authenticated Preview or the public Production URL;
 - GitHub squash merge without bypassing protections;
 - Git-linked Production deployment and public smoke test;
 - runtime-log/error-cluster review after the final Production smoke test;
