@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { DEFAULT_LOCATION } from "../src/content/locations.mjs";
 import { getWeatherForLocation } from "../src/server/open-meteo.mjs";
 import { renderDocument } from "../src/templates/layout.mjs";
@@ -78,4 +79,9 @@ test("provider-local sunrise and sunset are not shifted by server timezone", () 
   assert.match(html, />5:41 a\.m\.</);
   assert.match(html, /Sunset 8:35 p\.m\./);
   assert.match(html, /Aug 1/);
+});
+test("light danger actions retain WCAG AA contrast in populated saved state", async () => {
+  const css = await readFile(new URL("../src/static/assets/site.css", import.meta.url), "utf8");
+  assert.match(css, /--danger:\s*#b53049;/);
+  assert.match(css, /--danger-soft:\s*#ffe3e8;/);
 });

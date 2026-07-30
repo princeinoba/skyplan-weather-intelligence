@@ -11,7 +11,7 @@ npm: 10.2.4
 npm audit --omit=dev: 0 vulnerabilities
 JavaScript syntax files: 39
 source/config policy files: 50
-automated tests: 57 passed, 0 failed
+automated tests: 58 passed, 0 failed
 canonical documents: 8
 physical HTML files: 9
 build-verifier assertions: 518 passed
@@ -21,7 +21,7 @@ complete generated output: 249,399 bytes
 browser JavaScript: 48,773 bytes
 CSS: 35,887 bytes
 generated-tree SHA-256:
-810e65d54ebb48be80bd0c0ec338ac5d37c36ae7f02636b8f7c9dddec73318e9
+e72fc1171e72f749e92f25c8163b6e0e7dfc1b2d6e5d54d2c588a71bec773338
 ```
 
 Two independent Node 24 builds produced identical paths and bytes. The earlier
@@ -30,7 +30,7 @@ evidence; the release values above are the current execution measurements.
 
 Normal Chromium navigation against the final local build covered all eight
 routes, the designed 404, and the four required viewports. Every route returned
-zero axe violations after correcting warning/footer contrast, ARIA container
+zero axe violations after correcting warning/footer/danger-action contrast, ARIA container
 roles, and offline heading order. The UI produced no console errors, page
 errors, CSP violations, or horizontal overflow. Service-worker registration and
 true offline navigation passed. Final independent clean-room verification passed with 99 intended source files, and the final high-confidence secret scan found zero findings. Final screenshots are in
@@ -41,10 +41,10 @@ parent directory for provenance.
 
 ```text
 PASS — SOURCE VERIFIED, CLEAN-ROOM VERIFIED,
-DETERMINISTIC, AND READY FOR A VERCEL PREVIEW
+DETERMINISTIC, AND VERCEL PREVIEW VERIFIED
 ```
 
-No GitHub branch, pull request, Vercel project, Preview deployment, or Production deployment was created during this audit. Preview-only browser, response-header, service-worker, Lighthouse, and optional live-AI checks remain release gates.
+The authorized GitHub branch, draft pull request, and Git-linked Vercel project now exist. The exact release commit has a READY protected Preview. HTTPS route and Function contracts, security headers, noindex behavior, responsive navigation, live Open-Meteo, deterministic JSON/NDJSON assistant behavior, service-worker registration, browser-local saving, and populated-state axe checks passed. Optional live AI remains intentionally disabled; Production remains gated on merge.
 
 ---
 
@@ -303,20 +303,13 @@ The assistant evidence, saved-location comparison, and dashboard updates were re
 
 ---
 
-## Verification limitations requiring Vercel Preview
+## Remaining deployment verification
 
-This local report does not claim:
+The protected Vercel Preview has now covered the previously deferred HTTPS route, runtime-header, live Open-Meteo, service-worker registration, responsive interaction, populated-state accessibility, and Vercel Function checks. Remaining release gates are:
 
-- normal HTTPS route navigation in Chromium;
-- navigated-page axe results;
-- Lighthouse scores;
-- runtime response-header CSP console behavior;
-- real service-worker registration and update behavior;
-- true offline navigation from an HTTPS origin;
-- PWA installation-prompt behavior;
-- live Open-Meteo network behavior inside the managed browser;
-- live Vercel AI Gateway output quality;
-- Vercel build logs;
-- Vercel runtime logs or error clusters.
-
-These checks are explicitly required by `DEPLOYMENT.md` before merge or Production promotion.
+- GitHub Actions success on the exact final commit;
+- Lighthouse scoring against an authenticated Preview or the public Production URL;
+- GitHub squash merge without bypassing protections;
+- Git-linked Production deployment and public smoke test;
+- runtime-log/error-cluster review after the final Production smoke test;
+- optional live-AI quality testing only if the owner later enables and funds that feature.
