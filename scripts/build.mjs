@@ -49,7 +49,8 @@ await writeFile(join(out, "sitemap.xml"), indexable ? `<?xml version="1.0" encod
 await mkdir(join(out, ".well-known"), { recursive: true });
 await writeFile(join(out, ".well-known/security.txt"), "Contact: https://github.com/princeinoba/skyplan-weather-intelligence/security/advisories/new\nPreferred-Languages: en\nExpires: 2027-07-29T00:00:00Z\n");
 
-const version = createHash("sha256").update(routes.map(route => route.path).join("|") + (await readFile(join(root, "src/static/assets/site.css"), "utf8"))).digest("hex").slice(0, 12);
+const normalizedCSS = (await readFile(join(root, "src/static/assets/site.css"), "utf8")).replace(/\r\n?/g, "\n");
+const version = createHash("sha256").update(routes.map(route => route.path).join("|") + normalizedCSS).digest("hex").slice(0, 12);
 const precache = ["/", "/planner/", "/saved/", "/data-sources/", "/about/", "/privacy/", "/offline/", "/404/", "/assets/site.css", "/assets/site.js", "/assets/dashboard.js", "/assets/saved.js", "/assets/icons/logo-mark.svg", "/assets/icons/favicon.svg", "/assets/icons/icon-192.png", "/assets/icons/icon-512.png", "/site.webmanifest"];
 const serviceWorker = await readFile(join(root, "src/static/sw.js"), "utf8");
 await writeFile(join(out, "sw.js"), serviceWorker.replace("__CACHE_VERSION__", version).replace("__PRECACHE__", JSON.stringify(precache)));
