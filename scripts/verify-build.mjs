@@ -84,6 +84,7 @@ assert(total <= 1_500_000, `total output ${total} exceeds budget`);
 assert(javascript <= 120_000, `JavaScript ${javascript} exceeds budget`);
 assert(css <= 70_000, `CSS ${css} exceeds budget`);
 const allText = (await Promise.all(files.filter(file => [".html", ".js", ".mjs", ".css", ".json", ".txt", ".xml", ".webmanifest"].includes(extname(file)) || file.endsWith("security.txt")).map(file => readFile(file, "utf8")))).join("\n");
+assert(!allText.includes("\r"), "generated text must use normalized LF line endings");
 const forbiddenProviderHost = ["api", "openweathermap", "org"].join(".");
 const forbiddenHistoricalKey = ["8364edf40a", "aaa47bca43e4", "b4901faf72"].join("");
 assert(!allText.toLowerCase().includes(forbiddenProviderHost) && !allText.toLowerCase().includes(forbiddenHistoricalKey.toLowerCase()), "historical OpenWeather key/endpoint in output");

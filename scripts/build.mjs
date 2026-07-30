@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { dirname, extname, join } from "node:path";
 import { createDemoAirQualityRaw, createDemoForecastRaw, DEMO_LOCATION } from "../src/content/demo-weather.mjs";
 import { normalizeWeatherReport } from "../src/lib/weather-core.mjs";
 import { renderDocument } from "../src/templates/layout.mjs";
@@ -53,4 +53,18 @@ const version = createHash("sha256").update(routes.map(route => route.path).join
 const precache = ["/", "/planner/", "/saved/", "/data-sources/", "/about/", "/privacy/", "/offline/", "/404/", "/assets/site.css", "/assets/site.js", "/assets/dashboard.js", "/assets/saved.js", "/assets/icons/logo-mark.svg", "/assets/icons/favicon.svg", "/assets/icons/icon-192.png", "/assets/icons/icon-512.png", "/site.webmanifest"];
 const serviceWorker = await readFile(join(root, "src/static/sw.js"), "utf8");
 await writeFile(join(out, "sw.js"), serviceWorker.replace("__CACHE_VERSION__", version).replace("__PRECACHE__", JSON.stringify(precache)));
+
+const textExtensions = new Set([".css", ".html", ".js", ".mjs", ".svg", ".txt", ".webmanifest", ".xml"]);
+async function normalizeGeneratedText(path) {
+  for (const entry of await readdir(path, { withFileTypes: true })) {
+    const full = join(path, entry.name);
+    if (entry.isDirectory()) await normalizeGeneratedText(full);
+    else if (textExtensions.has(extname(entry.name))) {
+      const text = await readFile(full, "utf8");
+      const normalized = text.replace(/\r\n?/g, "\n");
+      if (normalized !== text) await writeFile(full, normalized);
+    }
+  }
+}
+await normalizeGeneratedText(out);
 console.log(`Built ${routes.length} canonical documents into dist.`);
