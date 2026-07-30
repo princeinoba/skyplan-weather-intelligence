@@ -14,8 +14,8 @@ source/config policy files: 50
 automated tests: 58 passed, 0 failed
 canonical documents: 8
 physical HTML files: 9
-build-verifier assertions: 519 passed
-HTTP smoke assertions: 110 passed
+build-verifier assertions: 520 passed
+HTTP smoke assertions: 114 passed
 generated files: 43
 complete generated output: 249,399 bytes
 browser JavaScript: 48,773 bytes
@@ -305,6 +305,9 @@ The assistant evidence, saved-location comparison, and dashboard updates were re
 
 11. **Cross-platform generated-text determinism**
    Exact archive verification found that committed CRLF static assets and LF workspace assets produced different generated-tree hashes. The build now normalizes every generated text asset to LF and the build verifier rejects carriage returns, making Windows, CI, and archive builds byte-identical.
+
+12. **Production legacy trailing-slash redirect**
+   Vercel canonicalized `/weather` and `/dashboard` to trailing-slash paths before applying the original exact-source redirect, leaving the second hop as a 404. Both slash and non-slash sources now redirect permanently to `/`, with local HTTP and Vercel-configuration regression coverage.
 
 ---
 
