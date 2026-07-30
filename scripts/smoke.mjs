@@ -26,7 +26,7 @@ try {
     assert(html.includes("SkyPlan"), `${path}: brand missing`);
   }
 
-  for (const [source, destination] of [["/index", "/"], ["/index.html", "/"], ["/weather", "/"], ["/dashboard", "/"]]) {
+  for (const [source, destination] of [["/index", "/"], ["/index.html", "/"], ["/weather", "/"], ["/weather/", "/"], ["/dashboard", "/"], ["/dashboard/", "/"]]) {
     const response = await request(source);
     assert(response.status === 308, `${source}: redirect status`);
     assert(response.headers.get("location") === destination, `${source}: redirect destination`);

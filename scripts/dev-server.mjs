@@ -50,7 +50,7 @@ export function createAppServer({ root = ROOT, useFixtures = true } = {}) {
         const webRequest = new Request(url, { method: request.method, headers: request.headers, body, duplex: body ? "half" : undefined });
         return sendWebResponse(await handler(webRequest, { useFixtures, env: { ...process.env, SKYPLAN_USE_FIXTURES: useFixtures ? "1" : "0" } }), response, request.method === "HEAD");
       }
-      const redirects = new Map([["/index", "/"], ["/index.html", "/"], ["/weather", "/"], ["/dashboard", "/"]]);
+      const redirects = new Map([["/index", "/"], ["/index.html", "/"], ["/weather", "/"], ["/weather/", "/"], ["/dashboard", "/"], ["/dashboard/", "/"]]);
       if (redirects.has(url.pathname)) {
         response.statusCode = 308; response.setHeader("location", redirects.get(url.pathname));
         for (const [key, value] of Object.entries(SECURITY)) response.setHeader(key, value);

@@ -72,6 +72,7 @@ const functionConfig = vercel.functions?.["api/**/*.js"] || {};
 assert(!("runtime" in functionConfig), "Vercel Node functions must use the default runtime selected by package.json engines");
 assert(functionConfig.maxDuration === 15 && functionConfig.memory === 1024, "Vercel Function limits mismatch");
 assert(!("builds" in vercel), "legacy Vercel builds property detected");
+assert(["/weather", "/weather/", "/dashboard", "/dashboard/"].every(source => vercel.redirects?.some(redirect => redirect.source === source && redirect.destination === "/" && redirect.permanent === true)), "legacy dashboard redirects must cover canonical trailing-slash hops");
 const headerText = JSON.stringify(vercel.headers || []);
 for (const header of ["Content-Security-Policy", "Strict-Transport-Security", "X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy", "Permissions-Policy"]) assert(headerText.includes(header), `Vercel header missing ${header}`);
 
